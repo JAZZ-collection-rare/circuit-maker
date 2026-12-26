@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Neural Diagram Studio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="logo">🧠 Neural Studio</div>
+
+    <div class="toolbar">
+        <button id="addLayer">+ Add Layer</button>
+        <button id="addNeuron">+ Add Neuron</button>
+        <button id="autoConnect">Auto Connect</button>
+        <button id="saveProject">Save</button>
+        <button id="loadProject">Open</button>
+        <button id="exportSVG">Export SVG</button>
+    </div>
+</header>
+
+<div class="workspace">
+
+    <aside class="sidebar">
+        <div id="properties">
+            <h3>Properties</h3>
+
+            <label>Neuron Text</label>
+
+            <textarea
+                id="neuronText"
+                placeholder="Select a neuron..."
+                disabled
+            ></textarea>
+
+            <label>Neuron Color</label>
+
+            <input
+                type="color"
+                id="neuronColor"
+                value="#2563eb"
+                disabled
+            >
+
+            <button id="deleteNeuron" class="danger">
+                Delete Neuron
+            </button>
+        </div>
+
+        <hr>
+
+        <h3>Diagram Tools</h3>
+
+        <button class="component_button" onclick="add(0)">SWITCH</button>
+        <button class="component_button" onclick="add(1)">AND</button>
+        <button class="component_button" onclick="add(2)">OR</button>
+        <button class="component_button" onclick="add(3)">NOT</button>
+        <button class="component_button" onclick="add(4)">light</button>
+
+        <button id="zoomIn">Zoom In +</button>
+        <button id="zoomOut">Zoom Out -</button>
+        <button id="resetZoom">Reset Zoom</button>
+        
+        <p class="help">
+            Double click on a neuron to edit its text.
+            <br><br>
+            Drag neurons to move them.
+        </p>
+
+    </aside>
+
+    <main class="canvas-container" id="canvasContainer">
+
+        <div id="diagram"></div>
+
+    </main>
+
+</div>
+
+<script src="../libraries/jq.js"></script>
+<script src="renderer.js"></script>
+
+</body>
+</html>

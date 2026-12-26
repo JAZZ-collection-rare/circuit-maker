@@ -1,0 +1,12 @@
+{
+  "name": "neural-diagram-studio",
+  "version": "1.0.0",
+  "description": "Neural Network Diagram Designer",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.0.0"
+  }
+}

@@ -89,16 +89,20 @@ button:hover {
 }
 
 
-.linex{
+.linex {
     position: absolute;
     width: 5px;
     background-color: #239f2b;
+    z-index: 3;
 }
-.liney{
+
+.liney {
     position: absolute;
     height: 5px;
     background-color: #239f2b;
+    z-index: 4;
 }
+
 .contain_switch {
     position: absolute;
     width: 65px;

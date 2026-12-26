@@ -11,62 +11,27 @@
 </head>
 
 <body>
-
-<header class="topbar">
-    <div class="logo">CIRCUIT MAKER</div>
-
-    <div class="toolbar">
-        <button id="addLayer">+ Add Layer</button>
-        <button id="addNeuron">+ Add Neuron</button>
-        <button id="autoConnect">Auto Connect</button>
-        <button id="saveProject">Save</button>
-        <button id="loadProject">Open</button>
-        <button id="exportSVG">Export SVG</button>
-    </div>
-</header>
-
-<div class="workspace">
-
-    <aside class="sidebar">
-        <div id="properties">
-            <h3>Properties</h3>
-
-            <button id="deleteNeuron" class="danger">
-                Delete Gate
-            </button>
-        </div>
-
-        <hr>
-
-        <h3>Diagram Tools</h3>
-
-        <button class="component_button" onclick="add(0)">SWITCH</button>
-        <button class="component_button" onclick="add(1)">AND</button>
-        <button class="component_button" onclick="add(2)">OR</button>
-        <button class="component_button" onclick="add(3)">NOT</button>
-        <button class="component_button" onclick="add(4)">light</button>
-
-        <button id="zoomIn">Zoom In +</button>
-        <button id="zoomOut">Zoom Out -</button>
-        <button id="resetZoom">Reset Zoom</button>
-        
-        <p class="help">
-            <br>
-            Drag gates to move them.
-        </p>
-
-    </aside>
-
-    <main class="canvas-container" id="canvasContainer">
-
-        <div id="diagram"></div>
-
-    </main>
-
-</div>
+<header><div class="brand"><div class="logo">A</div><div><h1>All on the or</h1><small>Simple digital circuit maker</small></div></div><div class="header-actions"><button id="clearBtn">Clear circuit</button><button class="primary" id="runBtn">▶ Run simulation</button></div></header>
+<main>
+<aside class="panel"><h2>Components</h2><p class="hint">Click a component to add it to your workspace.</p>
+<div class="section-label">INPUT & OUTPUT</div><div class="parts">
+<div class="part" data-type="switch"><div class="part-icon">0/1</div><div><strong>Switch</strong><small>Input: 0 or 1</small></div></div>
+<div class="part" data-type="led"><div class="part-icon">●</div><div><strong>LED</strong><small>Shows the result</small></div></div></div>
+<div class="section-label">LOGIC GATES</div><div class="parts">
+<div class="part" data-type="AND"><div class="part-icon">&</div><div><strong>AND</strong><small>Both inputs are 1</small></div></div>
+<div class="part" data-type="OR"><div class="part-icon">≥1</div><div><strong>OR</strong><small>At least one is 1</small></div></div>
+<div class="part" data-type="XOR"><div class="part-icon">=1</div><div><strong>XOR</strong><small>Inputs are different</small></div></div>
+<div class="part" data-type="NOT"><div class="part-icon">¬</div><div><strong>NOT</strong><small>Reverses the input</small></div></div>
+<div class="part" data-type="NAND"><div class="part-icon">&̅</div><div><strong>NAND</strong><small>Opposite of AND</small></div></div>
+<div class="part" data-type="NOR"><div class="part-icon">≥̅</div><div><strong>NOR</strong><small>Opposite of OR</small></div></div>
+<div class="part" data-type="XNOR"><div class="part-icon">=̅</div><div><strong>XNOR</strong><small>Inputs are the same</small></div></div>
+</div><div class="help"><b>How to connect</b><br>1. Click an output pin.<br>2. Click an input pin. Connected pins and their wire share the same colour.<br>3. Toggle switches and run the simulation.<br><br>Tip: Click a switch's 0/1 button to change its value.</div>
+</aside>
+<section class="workspace-wrap"><div class="toolbar"><strong>Circuit workspace</strong><span id="selectionHelp">Select a component or connect two pins</span></div><div id="workspace"><svg id="wires"></svg><div class="empty" id="empty"><div><strong>Your workspace is empty</strong>Choose a component on the left to get started.</div></div></div><div class="connection-list" id="connectionList"><b>Connections:</b> None yet</div><div class="statusbar"><span id="status">Ready · 0 components</span><span>Logic: 0 = OFF&nbsp;&nbsp; 1 = ON</span></div></section>
+</main><div class="toast" id="toast"></div>
 
 <script src="../libraries/jq.js"></script>
-<script src="renderer.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>

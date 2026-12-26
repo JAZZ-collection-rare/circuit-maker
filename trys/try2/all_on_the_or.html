@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All on the or — Circuit Maker</title>
+<script src="../../../libraries/jq.js"></script>
+<style>
+:root{--blue:#3978f6;--ink:#202938;--muted:#718096;--line:#e4e9f0;--bg:#f5f7fb;--green:#20a66a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+header{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:36px;height:36px;border-radius:11px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:18px}.brand h1{font-size:18px;margin:0}.brand small{display:block;color:var(--muted);font-size:11px}
+.header-actions{display:flex;gap:9px}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:9px}button:hover{border-color:#a9c3ff;background:#f8faff}.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.primary:hover{background:#2866df;color:#fff}
+main{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;padding:18px;height:calc(100vh - 68px);min-height:560px}.panel,.workspace-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;min-height:0}.panel{padding:16px}.panel h2{font-size:14px;margin:0 0 5px}.hint{color:var(--muted);font-size:12px;margin:0 0 15px}.parts{display:grid;gap:8px}.part{border:1px solid var(--line);border-radius:10px;padding:10px 11px;display:flex;align-items:center;gap:10px;cursor:grab;background:#fff}.part:hover{border-color:#a9c3ff;background:#f8faff}.part-icon{width:30px;height:30px;border-radius:8px;background:#f0f4fa;display:grid;place-items:center;color:#53657e;font-weight:800}.part strong{font-size:13px}.part small{display:block;color:var(--muted);font-size:11px}.section-label{margin:18px 0 8px;color:#8a96a8;font-size:10px;font-weight:700;letter-spacing:1px}.help{margin-top:18px;padding:12px;background:#f7f9fc;border-radius:10px;color:#66758b;font-size:12px}.workspace-wrap{display:flex;flex-direction:column;overflow:hidden}.toolbar{height:54px;flex-shrink:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px}.toolbar strong{font-size:13px}.toolbar span{font-size:12px;color:var(--muted)}#workspace{position:relative;flex:1;overflow:hidden;background-color:#fff;background-image:radial-gradient(#dce3ed 1px,transparent 1px);background-size:20px 20px;min-height:0}#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.wire{fill:none;stroke:#8da1bb;stroke-width:2.5;stroke-linecap:round}.wire.active{stroke:var(--blue);stroke-width:3}.node{position:absolute;width:150px;min-height:82px;background:#fff;border:1px solid #dce3eb;border-radius:12px;box-shadow:0 4px 14px #24364b12;z-index:2;user-select:none}.node.selected{border-color:var(--blue);box-shadow:0 0 0 3px #3978f620,0 4px 14px #24364b12}.node-head{height:30px;background:#f7f9fc;border-radius:11px 11px 0 0;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;cursor:move;border-bottom:1px solid #edf0f4}.node-head b{font-size:11px;letter-spacing:.4px}.node-body{height:50px;display:flex;align-items:center;justify-content:space-between;padding:8px 0;position:relative}.pin-column{display:flex;flex-direction:column;gap:10px;min-width:18px}.pin{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #91a0b4;display:block;cursor:crosshair;position:relative;z-index:4}.pin:hover{border-color:var(--blue);background:#eaf1ff}.pin.output{border-color:var(--blue)}.pin-label{font-size:10px;color:#8995a6;position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap}.pin-label.left{left:17px}.pin-label.right{right:17px}.node-center{font-weight:700;font-size:12px;text-align:center;min-width:45px}.node-center .value{display:block;color:var(--blue);font-size:15px}.node.switch .node-center{color:var(--green)}.node.led .node-center{font-size:11px}.led-bulb{width:22px;height:22px;border-radius:50%;border:2px solid #b6c0ce;background:#e9edf2;margin:0 auto 2px}.led-bulb.on{background:#ffdf55;border-color:#e7b927;box-shadow:0 0 17px #ffd84d}.switch-toggle{font-size:11px;padding:4px 9px;border-radius:7px;background:#edf2f7;border:1px solid #dce3eb}.node-footer{font-size:9px;color:#a0aaba;text-align:center;padding-bottom:5px}.statusbar{height:35px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:var(--muted);font-size:11px}.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#93a0b2;pointer-events:none}.empty strong{display:block;color:#65748a;font-size:15px;margin-bottom:5px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#202938;color:#fff;padding:10px 15px;border-radius:9px;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}
+@media(max-width:760px){main{grid-template-columns:1fr;height:auto;min-height:calc(100vh - 68px)}.panel{order:2}.workspace-wrap{min-height:540px}body{overflow:auto}.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">A</div><div><h1>All on the or</h1><small>Simple digital circuit maker</small></div></div><div class="header-actions"><button id="clearBtn">Clear circuit</button><button class="primary" id="runBtn">▶ Run simulation</button></div></header>
+<main>
+<aside class="panel"><h2>Components</h2><p class="hint">Click a component to add it to your workspace.</p>
+<div class="section-label">INPUT & OUTPUT</div><div class="parts">
+<div class="part" data-type="switch"><div class="part-icon">0/1</div><div><strong>Switch</strong><small>Input: 0 or 1</small></div></div>
+<div class="part" data-type="led"><div class="part-icon">●</div><div><strong>LED</strong><small>Shows the result</small></div></div></div>
+<div class="section-label">LOGIC GATES</div><div class="parts">
+<div class="part" data-type="AND"><div class="part-icon">&</div><div><strong>AND</strong><small>Both inputs are 1</small></div></div>
+<div class="part" data-type="OR"><div class="part-icon">≥1</div><div><strong>OR</strong><small>At least one is 1</small></div></div>
+<div class="part" data-type="XOR"><div class="part-icon">=1</div><div><strong>XOR</strong><small>Inputs are different</small></div></div>
+<div class="part" data-type="NOT"><div class="part-icon">¬</div><div><strong>NOT</strong><small>Reverses the input</small></div></div>
+<div class="part" data-type="NAND"><div class="part-icon">&̅</div><div><strong>NAND</strong><small>Opposite of AND</small></div></div>
+<div class="part" data-type="NOR"><div class="part-icon">≥̅</div><div><strong>NOR</strong><small>Opposite of OR</small></div></div>
+<div class="part" data-type="XNOR"><div class="part-icon">=̅</div><div><strong>XNOR</strong><small>Inputs are the same</small></div></div>
+</div><div class="help"><b>How to connect</b><br>1. Click a blue output pin.<br>2. Click a grey input pin.<br>3. Toggle switches and run the simulation.<br><br>Tip: Click a switch's 0/1 button to change its value.</div>
+</aside>
+<section class="workspace-wrap"><div class="toolbar"><strong>Circuit workspace</strong><span id="selectionHelp">Select a component or connect two pins</span></div><div id="workspace"><svg id="wires"></svg><div class="empty" id="empty"><div><strong>Your workspace is empty</strong>Choose a component on the left to get started.</div></div></div><div class="statusbar"><span id="status">Ready · 0 components</span><span>Logic: 0 = OFF&nbsp;&nbsp; 1 = ON</span></div></section>
+</main><div class="toast" id="toast"></div>
+<script>
+ let nodes=[],wires=[],nextId=1,selectedOutput=null,selectedNode=null,drag=null;
+ const $work=$('#workspace');
+ const definitions={switch:{inputs:[],outputs:1},led:{inputs:1,outputs:0},AND:{inputs:2,outputs:1},OR:{inputs:2,outputs:1},XOR:{inputs:2,outputs:1},NOT:{inputs:1,outputs:1},NAND:{inputs:2,outputs:1},NOR:{inputs:2,outputs:1},XNOR:{inputs:2,outputs:1}};
+ function say(message){$('#toast').text(message).addClass('show');setTimeout(()=>$('#toast').removeClass('show'),1800)}
+ function addNode(type,x,y){const id=nextId++;nodes.push({id,type,x:x??(100+(nodes.length%3)*185),y:y??(90+Math.floor(nodes.length/3)*125),value:0,result:0});render();updateStatus()}
+ function pinMarkup(side,count,id){let html='<div class="pin-column '+side+'">';for(let i=0;i<count;i++)html+='<span class="pin '+(side==='right'?'output':'input')+'" data-node="'+id+'" data-pin="'+i+'" data-side="'+side+'"></span>';return html+'</div>'}
+ function render(){
+  $('.node').remove();$('#empty').toggle(nodes.length===0);
+  nodes.forEach(n=>{let d=definitions[n.type],$node=$('<div class="node"></div>').addClass(n.type.toLowerCase()).attr('data-id',n.id).toggleClass('selected',selectedNode===n.id).css({left:n.x,top:n.y});
+   let center='';if(n.type==='switch')center='<button class="switch-toggle" data-toggle="'+n.id+'">'+n.value+'</button>';else if(n.type==='led')center='<div><div class="led-bulb '+(n.result?'on':'')+'"></div><span>LED '+(n.result?'ON':'OFF')+'</span></div>';else center='<div>'+n.type+'<span class="value">'+n.result+'</span></div>';
+   $node.html('<div class="node-head"><b>'+n.type+'</b><span style="color:#a3adbb;font-size:10px">#'+n.id+'</span></div><div class="node-body">'+pinMarkup('left',d.inputs,n.id)+'<div class="node-center">'+center+'</div>'+pinMarkup('right',d.outputs,n.id)+'</div>');$work.append($node);
+  });drawWires();
+ }
+ function pinPosition(nodeId,side,index){let n=nodes.find(x=>x.id===nodeId);if(!n)return null;let count=side==='left'?definitions[n.type].inputs:definitions[n.type].outputs;let $el=$('.node[data-id="'+nodeId+'"]').find('.pin[data-side="'+side+'"][data-pin="'+index+'"]');if(!$el.length)return null;let p=$el.position();return{x:n.x+(side==='left'?p.left:p.left)+6,y:n.y+30+p.top+6}}
+ function drawWires(){let svg=$('#wires').empty();wires.forEach(w=>{let a=pinPosition(w.from,'right',0),b=pinPosition(w.to,'left',w.input);if(!a||!b)return;let bend=Math.max(35,Math.abs(b.x-a.x)*.45);svg.append('<path class="wire" d="M '+a.x+' '+a.y+' C '+(a.x+bend)+' '+a.y+', '+(b.x-bend)+' '+b.y+', '+b.x+' '+b.y+'"/>')})}
+ function updateStatus(){$('#status').text('Ready · '+nodes.length+' components · '+wires.length+' connections')}
+ function simulate(){nodes.forEach(n=>n.result=n.type==='switch'?n.value:0);for(let pass=0;pass<nodes.length+1;pass++){nodes.forEach(n=>{if(n.type==='switch')return;let inputs=Array(definitions[n.type].inputs).fill(0);wires.filter(w=>w.to===n.id).forEach(w=>{let source=nodes.find(s=>s.id===w.from);if(source)inputs[w.input]=source.result});let a=inputs[0]||0,b=inputs[1]||0;switch(n.type){case'AND':n.result=a&b;break;case'OR':n.result=a|b;break;case'XOR':n.result=a^b;break;case'NOT':n.result=a?0:1;break;case'NAND':n.result=(a&b)?0:1;break;case'NOR':n.result=(a|b)?0:1;break;case'XNOR':n.result=a===b?1:0;break;case'led':n.result=a;break;}})}render();$('#selectionHelp').text('Simulation complete');say('Circuit updated');}
+ $('.part').on('click',function(){addNode($(this).data('type'));say($(this).data('type')+' added')});
+ $work.on('click','.pin.output',function(e){e.stopPropagation();let id=+$(this).data('node');selectedOutput=id;selectedNode=id;render();say('Now choose a grey input pin')});
+ $work.on('click','.pin.input',function(e){e.stopPropagation();if(!selectedOutput){say('First click a blue output pin');return}let to=+$(this).data('node'),input=+$(this).data('pin');if(to===selectedOutput){say('Connect two different components');return}wires=wires.filter(w=>!(w.to===to&&w.input===input));wires.push({from:selectedOutput,to,input});selectedOutput=null;render();updateStatus();say('Connection added')});
+ $work.on('click','[data-toggle]',function(e){e.stopPropagation();let n=nodes.find(x=>x.id===+$(this).data('toggle'));n.value=n.value?0:1;simulate()});
+ $work.on('mousedown','.node-head',function(e){let $n=$(this).closest('.node');selectedNode=+$n.data('id');drag={id:selectedNode,dx:e.clientX-$n.position().left,dy:e.clientY-$n.position().top};render();e.preventDefault()});
+ $(document).on('mousemove',function(e){if(!drag)return;let n=nodes.find(x=>x.id===drag.id);n.x=Math.max(0,Math.min($work.width()-150,e.clientX-drag.dx));n.y=Math.max(0,Math.min($work.height()-90,e.clientY-drag.dy));$('.node[data-id="'+n.id+'"]').css({left:n.x,top:n.y});drawWires()}).on('mouseup',()=>drag=null);
+ $work.on('click','.node',function(e){if($(e.target).hasClass('pin')||$(e.target).is('button'))return;selectedNode=+$(this).data('id');render()});
+ $('#runBtn').on('click',simulate);
+ $('#clearBtn').on('click',function(){if(!nodes.length)return;nodes=[];wires=[];selectedNode=null;selectedOutput=null;render();updateStatus();$('#selectionHelp').text('Select a component or connect two pins')});
+ $(window).on('resize',drawWires);
+</script>
+</body>
+</html>
